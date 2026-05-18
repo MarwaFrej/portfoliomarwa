@@ -1,6 +1,14 @@
 "use client";
 
+import emailjs from "@emailjs/browser";
 import { useState } from "react";
+
+function getEmailJsConfig() {
+  const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID?.trim() ?? "";
+  const templateId = process.env.NEXT_PUBLIC_EMAILJS_TEMPLATE_ID?.trim() ?? "";
+  const publicKey = process.env.NEXT_PUBLIC_EMAILJS_PUBLIC_KEY?.trim() ?? "";
+  return { serviceId, templateId, publicKey };
+}
 
 export default function Contact() {
   const [status, setStatus] = useState({ state: "idle", message: "" });
@@ -10,36 +18,63 @@ export default function Contact() {
     e.preventDefault();
     setStatus({ state: "sending", message: "" });
 
-    try {
-      const form = e.currentTarget;
-      const formData = new FormData(form);
-      const data = Object.fromEntries(formData);
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const data = Object.fromEntries(formData);
+    const name = typeof data.name === "string" ? data.name.trim() : "";
+    const email = typeof data.email === "string" ? data.email.trim() : "";
+    const message = typeof data.message === "string" ? data.message.trim() : "";
 
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+    if (!name || !email || !message) {
+      setStatus({
+        state: "error",
+        message: "Merci de remplir tous les champs obligatoires.",
       });
+      return;
+    }
 
-      const json = await res.json().catch(() => ({}));
+    if (message.length > 10_000) {
+      setStatus({
+        state: "error",
+        message: "Message trop long (max. 10 000 caractères).",
+      });
+      return;
+    }
 
-      if (!res.ok || !json?.ok) {
-        setStatus({
-          state: "error",
-          message: json?.error || "Une erreur est survenue. Réessayez.",
-        });
-        return;
-      }
+    const { serviceId, templateId, publicKey } = getEmailJsConfig();
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        state: "error",
+        message:
+          "Configuration EmailJS manquante (NEXT_PUBLIC_EMAILJS_SERVICE_ID, TEMPLATE_ID, PUBLIC_KEY).",
+      });
+      return;
+    }
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        { name, email, message },
+        { publicKey }
+      );
 
       form.reset();
       setStatus({ state: "success", message: "Message envoyé. Merci !" });
-    } catch {
+    } catch (err) {
+      console.error("[Contact] EmailJS", err);
+      const text =
+        err && typeof err === "object" && "text" in err && typeof err.text === "string"
+          ? err.text
+          : "";
       setStatus({
         state: "error",
-        message: "Une erreur est survenue. Vérifiez votre connexion.",
+        message:
+          text || "L’envoi a échoué. Réessayez plus tard ou écrivez-moi directement par mail.",
       });
     }
   };
+
   return (
     <section
       id="contact"
@@ -130,7 +165,7 @@ export default function Contact() {
             disabled={isSubmitting}
             className="rounded-full bg-lime-900 px-10 py-3 text-2xl font-bold text-white shadow-sm transition hover:bg-lime-900 focus:outline-none focus:ring-4 focus:ring-lime-900 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-lime-900/20"
          >
-            {isSubmitting ? "ENVOI..." : "ENVOYER"}
+            {isSubmitting ? "ENVOI…" : "ENVOYER"}
           </button>
         </div>
 
