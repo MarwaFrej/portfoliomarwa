@@ -23,16 +23,16 @@ export const projects = [
 
 export default function Projects() {
   return (
-    <section id="competences" className="h-screen py-24 px-6 max-w-6xl mx-auto font-serif">
+    <section id="competences" className="min-h-dvh py-16 px-4 max-w-6xl mx-auto font-serif sm:py-24 sm:px-6">
       <header className="text-center">
-        <h2 className="text-4xl font-extrabold tracking-widest">COMPÉTENCES</h2>
+        <h2 className="text-3xl font-extrabold tracking-widest sm:text-4xl">COMPÉTENCES</h2>
         <div className="mx-auto mt-4 h-1 w-10 rounded bg-lime-900" />
-        <p className="mt-3 italic text-zinc-800 dark:text-gray-400 text-2xl">
+        <p className="mt-3 italic text-zinc-800 dark:text-gray-400 text-lg sm:text-2xl">
           Voici mes compétences.
         </p>
       </header>
 
-      <div className="grid md:grid-cols-4 gap-8 mt-14">
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
         {projects.map((project, index) => (
           <motion.div
             key={index}
@@ -45,10 +45,10 @@ export default function Projects() {
             <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-500 bg-gradient-to-r from-purple-500/10 to-blue-500/10 rounded-2xl" />
 
             <div className="relative">
-              <h3 className="text-3xl font-bold mb-2 text-zinc-900 dark:text-white transition text-center">
+              <h3 className="text-xl font-bold mb-2 text-zinc-900 dark:text-white transition text-center sm:text-2xl md:text-3xl">
                 {project.title}
               </h3>
-              <p className="text-zinc-700 dark:text-gray-400 text-xl mb-4 text-center">
+              <p className="text-zinc-700 dark:text-gray-400 text-base mb-4 text-center sm:text-lg md:text-xl">
                 {project.description}
               </p>
             </div>

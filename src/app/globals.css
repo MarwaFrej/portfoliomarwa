@@ -53,6 +53,7 @@ body {
 /* Masquer la scrollbar tout en gardant le scroll */
 html,
 body {
+  overflow-x: clip;
   -ms-overflow-style: none; /* IE/Edge legacy */
   scrollbar-width: none; /* Firefox */
 }
