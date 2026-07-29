@@ -9,7 +9,7 @@ export const projects = [
   },
   {
     title: "Back-End",
-    description: "Node.js, Express.js, Symfony, Nest.js, MySQL, API REST",
+    description: "Node.js, Express.js, Symfony, Nest.js, MySQL, API REST, Java, Spring Boot, PostgreSQL",
   },
   {
     title: "UX / UI",

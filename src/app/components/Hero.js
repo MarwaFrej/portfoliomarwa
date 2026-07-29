@@ -20,12 +20,16 @@ const images = [
   "/images/vs.png",
   "/images/jira.png",
   "/images/cursor.png",
+  "/images/java.png",
+  "/images/spring.png",
+  "/images/postgres.jpg",
 ];
 
 export default function Hero() {
   const linkedinUrl =
     "https://fr.linkedin.com/in/marwa-frej-748987177?trk=people-guest_people_search-card";
   const email = "marwafrej48@gmail.com";
+  const githubUrl = "https://github.com/MarwaFrej"
 
   return (
     <section className="hero-bg relative font-serif flex min-h-dvh items-center justify-center bg-center bg-no-repeat px-4 pb-24 pt-28 sm:px-6 sm:pb-8 sm:pt-0">
@@ -51,6 +55,14 @@ export default function Hero() {
       </header>
 
       <div className="absolute bottom-4 left-4 right-4 z-20 flex flex-col items-center gap-1 text-center font-serif text-sm sm:bottom-6 sm:left-auto sm:right-6 sm:items-end sm:gap-2 sm:text-left sm:text-2xl">
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noreferrer"
+          className="hover:text-lime-900 transition-colors"
+        >
+          Github
+        </a>
         <a
           href={linkedinUrl}
           target="_blank"
