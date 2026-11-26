@@ -21,11 +21,11 @@ export default function About() {
         />
       </div>
       <p className="mt-4 text-zinc-900 dark:text-gray-400 leading-relaxed text-base sm:text-xl md:text-2xl">
-        Ingénieure informatique polyvalente, je dispose d’une expérience significative
-        dans le développement web, aussi bien côté back-end que front-end, +3 ans d’expérience sur des applications SaaS. Mon
-        parcours m’a permis d’acquérir une vision globale des projets, de la conception
-        à la mise en production, ainsi qu’une capacité d’adaptation aux différents
-        environnements techniques et besoins métier.
+        Ingénieure en génie informatique, développeuse full stack avec 5 ans d’expérience, dont 4
+        ans sur une solution SaaS B2B utilisée par plus de 400 clients et 2 000 utilisateurs. Je
+        conçois des interfaces React performantes et accessibles, des API Symfony et NestJS
+        fiables, et j’assure leur mise en production avec Docker. Autonome, à l’aise du besoin
+        fonctionnel au déploiement.
       </p>
     </section>
   );
